@@ -1,6 +1,6 @@
 /*
  * uefi-md5sum: UEFI MD5Sum validator - md5sum.txt parser
- * Copyright © 2023-2024 Pete Batard <pete@akeo.ie>
+ * Copyright © 2023-2026 Pete Batard <pete@akeo.ie>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -240,6 +240,10 @@ EFI_STATUS Parse(
 				goto out;
 			}
 		}
+
+		// Some paths may be prefixed by '*' to indicate binary mode. Skip it.
+		if (HashFile[i] == '*')
+			i++;
 
 		// Start of path value
 		c = i;

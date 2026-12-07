@@ -193,8 +193,19 @@ file: [14] Not Found
 129/129 files processed [0 failed]
 < rm image/file*
 
+# MD5 validation with binary mode output (md5sum -b)
+> for i in {64..256..64}; do dd if=/dev/urandom of=image/file$i bs=1k count=$i; done
+> (cd image; md5sum -b file* > md5sum.txt)
+4/4 files processed [0 failed]
+< rm image/file*
+
 # MD5 dot directory
 > echo "00112233445566778899aabbccddeeff ." > image/md5sum.txt
+.: [2] Invalid Parameter
+1/1 file processed [1 failed]
+
+# MD5 dot directory (binary mode)
+> echo "00112233445566778899aabbccddeeff *." > image/md5sum.txt
 .: [2] Invalid Parameter
 1/1 file processed [1 failed]
 
@@ -211,6 +222,12 @@ file: [14] Not Found
 # MD5 subdirectory
 > mkdir image/dir
 > echo "00112233445566778899aabbccddeeff dir" > image/md5sum.txt
+dir: [2] Invalid Parameter
+1/1 file processed [1 failed]
+
+# MD5 subdirectory (binary mode)
+> mkdir image/dir
+> echo "00112233445566778899aabbccddeeff *dir" > image/md5sum.txt
 dir: [2] Invalid Parameter
 1/1 file processed [1 failed]
 
