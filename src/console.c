@@ -77,7 +77,7 @@ VOID InitConsole(VOID)
 	EmptyLine[i] = L'\0';
 
 	// Print the version and reference URL of this application
-	SetText(TEXT_DARKGRAY);
+	SetText(TEXT_LIGHTGRAY);
 	PrintCentered(L"uefi-md5sum " WVERSION_STRING L" <https://md5.akeo.ie>", 0);
 	DefText();
 }

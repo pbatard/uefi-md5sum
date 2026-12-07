@@ -1,6 +1,6 @@
 /*
  * uefi-md5sum: UEFI MD5Sum validator
- * Copyright © 2023-2024 Pete Batard <pete@akeo.ie>
+ * Copyright © 2023-2026 Pete Batard <pete@akeo.ie>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -168,6 +168,7 @@ typedef UINT32              CHAR32;
 #define TEXT_GREEN           EFI_TEXT_ATTR(EFI_LIGHTGREEN, EFI_BLACK)
 #define TEXT_WHITE           EFI_TEXT_ATTR(EFI_WHITE, EFI_BLACK)
 #define TEXT_DARKGRAY        EFI_TEXT_ATTR(EFI_DARKGRAY, EFI_BLACK)
+#define TEXT_LIGHTGRAY       EFI_TEXT_ATTR(EFI_LIGHTGRAY, EFI_BLACK)
 
 /*
  * Set and restore the console text colour
@@ -391,19 +392,6 @@ BOOLEAN IsTestSystem(VOID);
   @retval FALSE  The system is not AMI v2.0 UEFI.
 **/
 BOOLEAN IsEarlyAmiUefi(VOID);
-
-/**
-  Detect if we are running of an NTFS partition with the buggy AMI NTFS file system
-  driver (See: https://github.com/pbatard/AmiNtfsBug)
-
-  @param[in]  DeviceHandle  A handle to the device running our boot image.
-
-  @retval     TRUE          The boot partition is serviced by the AMI NTFS driver.
-  @retval     FALSE         A non AMI NTFS file system driver is being used.
-**/
-BOOLEAN IsProblematicNtfsDriver(
-	CONST EFI_HANDLE DeviceHandle
-);
 
 /**
   Parse a hash sum list file and populate a HASH_LIST structure from it.
