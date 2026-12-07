@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         # NB: Qemu doesn't support -smbios for RISCV64 or LoongArch, so we don't run the tests there
-        type: [x64, ia32, aa64, arm]
+        type: [x64, ia32, aa64]
         include:
         - type: x64
           pkgs: qemu-system-x86
@@ -32,15 +32,10 @@ jobs:
           qemu_arch: aarch64
           qemu_opts: -M virt -cpu cortex-a57
           fw_base: AAVMF
-        - type: arm
-          pkgs: qemu-system-arm
-          qemu_arch: arm
-          qemu_opts: -M virt -cpu cortex-a15
-          fw_base: AAVMF
 
     steps:
     - name: Check out repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 

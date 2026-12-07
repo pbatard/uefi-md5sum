@@ -52,7 +52,6 @@
   gEfiDiskIo2ProtocolGuid
   gEfiLoadedImageProtocolGuid 
   gEfiSimpleFileSystemProtocolGuid
-  gEfiUnicodeCollationProtocolGuid
   gEfiUnicodeCollation2ProtocolGuid
 
 [Pcd]
@@ -61,3 +60,4 @@
 
 [BuildOptions]
   RELEASE_*_*_CC_FLAGS    = -O2 -DMDEPKG_NDEBUG -DNDEBUG -DVERSION_STRING=$(VERSION_STRING)
+  GCC:*_*_*_DLINK_FLAGS   = -z common-page-size=0x1000

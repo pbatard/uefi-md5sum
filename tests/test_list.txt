@@ -187,7 +187,7 @@ file: [14] Not Found
 # MD5 basic validation for up to 2-blocks
 > # Tests all sizes up to 2-blocks (2 x 64 bytes)
 > for size in {000..128}; do
->   dd if=/dev/urandom of=image/file$size bs=1 count=$size
+>   dd if=/dev/urandom of=image/file$size bs=1 count=$((10#$size))
 > done
 > (cd image; md5sum file* > md5sum.txt)
 129/129 files processed [0 failed]
