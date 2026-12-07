@@ -50,6 +50,7 @@
 [Protocols]
   gEfiDiskIoProtocolGuid
   gEfiDiskIo2ProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
   gEfiLoadedImageProtocolGuid 
   gEfiSimpleFileSystemProtocolGuid
   gEfiUnicodeCollation2ProtocolGuid
